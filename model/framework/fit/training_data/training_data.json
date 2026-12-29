@@ -1,0 +1,39 @@
+{
+  "eos_id": "eos4avb",
+  "slug": "image-mol-embeddings",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "pointers_only",
+  "caveat": "The authors call the molecules drug-like and bioactive, but the list is a public 10 million sample of PubChem with 83 rows removed. No measured activity was used: the labels are cluster numbers computed from the structures.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "pubchem-10m-imagemol",
+      "status": "pointer",
+      "dataset_role": "self-supervised-pretraining",
+      "dataset": "ImageMol pretraining file data.csv (22 July 2022): the PubChem 10M list of ChemBERTa and DeepChem (September 2020) without 83 of its rows, plus three cluster labels per molecule",
+      "n_compounds": 9999917,
+      "label_type": "multiclass",
+      "label_rule": "three cluster numbers per molecule (columns k_100, k_1000 and k_10000), from K-means on MACCS fingerprints with K = 100, 1,000 and 10,000",
+      "label_origin": "computed",
+      "negatives": "none",
+      "reason_code": "public_dataset",
+      "reason": "Public CSV of 649 MB (649,290,157 bytes) on the authors' Google Drive, so it is linked. It holds SMILES and labels; the images are drawn from the SMILES with the authors' script.",
+      "dataset_url": "https://drive.google.com/file/d/1t1Ws-wPYPeeuc8f_SGgnfUCVCzlM_jUJ/view",
+      "data_license": "NOASSERTION",
+      "data_license_source": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+      "data_license_basis": "database-terms",
+      "evidence": "model/checkpoints/ImageMol.pth.tar is identical to the authors' released file (sha256 6bd38d2d). Its three cluster heads recover the labels of data.csv for 330 sampled molecules (top-1 88%, 83% and 76%; about 0% with shuffled labels). 200,934 sampled rows of data.csv are all in DeepChem's pubchem_10m.txt.zip (10,000,000 rows), in the same order. Labels: smiles2img_pretrain.py and pretrain.py in github.com/HongxinXiang/ImageMol; supplement of the preprint, rs-1477870, A.2 and B (read 2026-12-24)",
+      "confidence": "high",
+      "note": "The training code uses a random 95% of the rows (about 9.5 million) and holds out 5% for validation; the exact split is not published. The other pretraining tasks (jigsaw, masking, image rationality, reconstruction) make their targets from the images. The same molecules without labels are at https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/pubchem_10m.txt.zip (130 MB). The April 2022 preprint describes another set, 8.5 million molecules from ChEMBL and ZINC; the shipped weights match the 10 million file."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and provenance.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
